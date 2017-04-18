@@ -1,7 +1,11 @@
 # 代理实体
-## 注解讲解
+## 注解
 * MethodSaveProxy  类需要使用代理 会通过此注解，注入到代理对象的变化集合里
-### 实例
+## 生成代理
+    EntityProxyFactory entityProxyFactory = (EntityProxyFactory) classPathXmlApplicationContext.getBean("entityProxyFactory");
+    MoreOrder moreOrder = new MoreOrder();
+    MoreOrder proxyOrder = entityProxyFactory.createProxyEntity(moreOrder);
+### 注解实例
 
 
     package com.snowcattle.game.db.service.jdbc.entity;
