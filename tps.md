@@ -9,7 +9,7 @@ com.snowcattle.game.db.service.jdbc.test.tps.singleThread.jdbcTest的main函数
 ### 批量插入
 com.snowcattle.game.db.service.jdbc.test.tps.singleThread.JdbcBatchOriginTest的main函数 
 
-##多线程测试
+## 多线程测试
 ### 普通插入
 修改TestConstants下saveSize
 com.snowcattle.game.db.service.jdbc.test.tps.mutilthread.sync.NoCacheTest的main函数 
