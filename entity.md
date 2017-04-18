@@ -6,7 +6,8 @@
 
 ### 代码使用
 
-`@EntitySave
+`
+@EntitySave
 @DbMapper(mapper = MoreOrderMapper.class)
 public class MoreOrder  extends BaseLongIDEntity implements RedisListInterface{
 
@@ -43,4 +44,5 @@ public class MoreOrder  extends BaseLongIDEntity implements RedisListInterface{
     public String getRedisKeyEnumString() {
         return "mod#";
     }
-}`
+}
+`
