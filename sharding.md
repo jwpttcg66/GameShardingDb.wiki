@@ -1,7 +1,7 @@
 # 分库分表
 每个实体保存服务，实现getEntityServiceShardingStrategy函数集成EntityServiceShardingStrategy
 ## 代码例子
-@Service
+        @Service
 	public class OrderService extends EntityService<Order> implements IOrderService{
 
 
