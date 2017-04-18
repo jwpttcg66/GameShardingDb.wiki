@@ -16,3 +16,5 @@ com.snowcattle.game.db.service.jdbc.test.tps.mutilthread.sync.NoCacheTest的main
 ### 同步缓存插入
 修改TestConstants下saveSize
 com.snowcattle.game.db.service.jdbc.test.tps.mutilthread.sync.CacheTest的main函数 
+### 异步缓存插入
+com.snowcattle.game.db.service.jdbc.test.tps.mutilthread.async.AsyncCacheTest的main函数
