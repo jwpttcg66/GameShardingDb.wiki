@@ -5,7 +5,8 @@
 3. DbMapper  对象存储到mybatis的映射
 
 ### 代码使用
-@EntitySave
+
+    @EntitySave
     @DbMapper(mapper = OrderMapper.class)
     public class Order extends BaseLongIDEntity implements RedisInterface, AsyncSave {
 
