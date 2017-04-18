@@ -1,7 +1,7 @@
 # 代理实体
 ## 注解讲解
 * MethodSaveProxy  类需要使用代理 会通过此注解，注入到代理对象的变化集合里
-## 使用实例
+### 实例
 
 
     package com.snowcattle.game.db.service.jdbc.entity;
