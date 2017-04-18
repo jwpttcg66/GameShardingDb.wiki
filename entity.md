@@ -5,26 +5,9 @@
 3. DbMapper  对象存储到mybatis的映射
 
 ### 代码使用
-
-
-    package com.snowcattle.game.db.service.jdbc.entity;
-
-    import com.snowcattle.game.db.common.annotation.DbMapper;
-    import com.snowcattle.game.db.common.annotation.EntitySave;
-    import com.snowcattle.game.db.common.annotation.FieldSave;
-    import com.snowcattle.game.db.common.annotation.MethodSaveProxy;
-    import com.snowcattle.game.db.entity.BaseLongIDEntity;
-    import com.snowcattle.game.db.service.jdbc.mapper.MoreOrderMapper;
-    import com.snowcattle.game.db.service.redis.RedisListInterface;
-
-    /**
-     * Created by jwp on 2017/3/24.
-     * 实体
-     */
-    @EntitySave
-    @DbMapper(mapper = MoreOrderMapper.class)
-    public class MoreOrder  extends BaseLongIDEntity implements RedisListInterface{
-
+@EntitySave
+    @DbMapper(mapper = OrderMapper.class)
+    public class Order extends BaseLongIDEntity implements RedisInterface, AsyncSave {
 
         @FieldSave
         private String status;
@@ -45,17 +28,22 @@
         }
 
         @Override
-        public String getShardingKey() {
-            return String.valueOf(getUserId());
+        public String toString() {
+            return "Order{" +
+                    "orderId=" + getId() +
+                    ", userId=" + getUserId() +
+                    ", status='" + status + '\'' +
+                    '}';
         }
 
         @Override
-        public String getSubUniqueKey() {
-            return String.valueOf(getId());
+        public String getUnionKey() {
+            return String.valueOf(getUserId()+ EntityUtils.ENTITY_SPLIT_STRING + getId());
         }
 
         @Override
         public String getRedisKeyEnumString() {
-            return "mod#";
+            return RedisKeyEnum.PLAYER.getKey();
         }
+
     }
